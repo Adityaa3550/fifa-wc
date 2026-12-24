@@ -1,0 +1,12 @@
+.stage { position: relative; width: 100%; height: var(--stage-height, 430px); overflow: hidden; touch-action: pan-y; cursor: grab; }
+.stage:active { cursor: grabbing; }
+.stage canvas { position: absolute; inset: 0; display: block; }
+.labels { position: absolute; inset: 0; pointer-events: none; font-family: Archivo, sans-serif; }
+.tag { position: absolute; left: 0; top: 0; display: grid; justify-items: center; color: var(--st-text-color); white-space: nowrap; line-height: 1.15; }
+.tag b { font-size: 20px; font-weight: 700; font-stretch: 112%; }
+.tag.first b { font-size: 26px; }
+.tag span { font-size: 13px; opacity: .78; }
+.labels.flat { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+.labels.flat .tag { position: static; }
+.labels.flat img { width: 96px; }
+@media (max-width: 640px) { .stage { height: var(--stage-height-small, 340px); } }

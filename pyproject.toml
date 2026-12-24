@@ -1,0 +1,25 @@
+[project]
+name = "wc2026-forecast"
+version = "0.1.0"
+description = "World Cup forecast built from scraped, source-linked match data"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32", "beautifulsoup4>=4.12", "lxml>=5", "PyYAML>=6",
+  "numpy>=2", "pandas>=2.2", "scipy>=1.14", "scikit-learn>=1.6,<1.14", "joblib>=1.4",
+  "streamlit>=1.60,<2", "altair>=5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+flags = ["resvg-py", "pillow"]
+
+[project.scripts]
+wc = "scraper.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["scraper", "scraper.parsers", "data", "features", "models", "simulation", "pipeline", "app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

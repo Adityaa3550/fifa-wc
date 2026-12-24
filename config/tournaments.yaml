@@ -1,0 +1,17 @@
+# expected_* values are used to check the scrape, never to fill it.
+wc2022:
+  competition: "FIFA World Cup 2022"
+  hosts: ["Qatar"]
+  expected_matches: 64
+  expected_teams: 32
+  match_pages:
+    - {path: "2022_FIFA_World_Cup_Group_A", stage: "Group A"}
+    - {path: "2022_FIFA_World_Cup_Group_B", stage: "Group B"}
+    - {path: "2022_FIFA_World_Cup_Group_C", stage: "Group C"}
+    - {path: "2022_FIFA_World_Cup_Group_D", stage: "Group D"}
+    - {path: "2022_FIFA_World_Cup_Group_E", stage: "Group E"}
+    - {path: "2022_FIFA_World_Cup_Group_F", stage: "Group F"}
+    - {path: "2022_FIFA_World_Cup_Group_G", stage: "Group G"}
+    - {path: "2022_FIFA_World_Cup_Group_H", stage: "Group H"}
+    - {path: "2022_FIFA_World_Cup_knockout_stage", stage: null}  # stage read from headings
+  squad_page: "2022_FIFA_World_Cup_squads"

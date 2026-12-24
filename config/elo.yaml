@@ -1,0 +1,22 @@
+# Elo settings. The competition weights and goal-margin rule follow the widely used
+# World Football Elo scheme. k_scale, home_advantage and newcomer_drop were picked by
+# `python -m features.tune` on 1990-2013 matches only (see reports/elo_tuning.md).
+weights:
+  world_cup: 60
+  continental: 50
+  intercontinental: 50
+  world_cup_qualifier: 40
+  continental_qualifier: 40
+  nations_league: 40
+  other_tournament: 30
+  friendly: 20
+  unknown: 20
+k_scale: 0.80
+home_advantage: 120
+start: 1500          # only sets the scale; ratings are relative
+# A new team starts this far below the present average of its confederation.
+newcomer_drop: 150
+# These take over the former team's rating in full. Every other successor listed in
+# teams.yaml starts halfway between that rating and a newcomer's rating. A team that
+# already has matches of its own (such as Estonia before 1940) keeps its own rating.
+heirs: {Russia: Soviet Union, Serbia: Yugoslavia, Czech Republic: Czechoslovakia}

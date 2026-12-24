@@ -1,0 +1,8 @@
+# The contact tells Wikimedia who runs the scraper. Change it here only.
+user_agent: "wc2026-forecast-bot/0.1 (https://github.com/Adi3550)"
+allowed_hosts: ["en.wikipedia.org"]
+min_interval_seconds: 1.1     # never set below 1.0
+timeout_seconds: 30
+max_attempts: 5
+backoff_base_seconds: 5
+backoff_max_seconds: 120

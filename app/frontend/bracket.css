@@ -1,0 +1,29 @@
+.bracket { overflow-x: auto; padding: 6px 2px 18px; font-family: Archivo, sans-serif; color: var(--st-text-color); perspective: 1800px; scrollbar-width: thin; }
+.board { display: grid; grid-template-columns: 1fr 180px 1fr; gap: 12px; min-width: 1090px; align-items: stretch; }
+.half { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.half.left { transform: rotateY(3deg); transform-origin: right center; }
+.half.right { transform: rotateY(-3deg); transform-origin: left center; }
+.round { display: flex; flex-direction: column; }
+h4 { margin: 0 0 8px; font-size: 12px; font-weight: 600; opacity: .72; text-align: center; }
+.games { flex: 1; display: flex; flex-direction: column; }
+.slot { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 4px 0; min-height: 70px; }
+.game { border-radius: 9px; background: var(--st-secondary-background-color); border: 1px solid var(--st-border-color); overflow: hidden;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 8%, transparent) inset, 0 6px 14px -8px rgba(0,0,0,.45); }
+.game.picked { border-color: var(--st-primary-color); }
+.side { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 5px; align-items: center; width: 100%; height: 30px; padding: 0 7px; font-size: 12px; cursor: pointer; opacity: .72; }
+.side + .side { border-top: 1px solid var(--st-border-color); }
+.side.win { opacity: 1; font-weight: 650; }
+.game.picked .side.win { background: color-mix(in srgb, var(--st-primary-color) 22%, transparent); }
+.side:hover { opacity: 1; background: color-mix(in srgb, var(--st-text-color) 9%, transparent); }
+.side:focus-visible { outline: 2px solid var(--st-primary-color); outline-offset: -2px; opacity: 1; }
+.side img { width: 24px; }
+.middle .game + .game { margin-top: 8px; }
+.semis { margin-top: 20px; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pct { font-variant-numeric: tabular-nums; font-size: 11px; opacity: .8; }
+.middle { display: flex; flex-direction: column; justify-content: center; }
+.champion { display: grid; justify-items: center; gap: 6px; margin-bottom: 22px; text-align: center; }
+.champion img { width: 132px; filter: drop-shadow(0 14px 14px rgba(0,0,0,.4)); }
+.champion small { font-size: 13px; opacity: .75; }
+.champion strong { font-size: 22px; font-stretch: 112%; line-height: 1.1; }
+@media (max-width: 1000px) { .half.left, .half.right, .middle { transform: none; } }

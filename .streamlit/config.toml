@@ -1,0 +1,43 @@
+[server]
+enableStaticServing = true
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+font = "Archivo"
+headingFont = "Archivo"
+baseRadius = "10px"
+headingFontWeights = [750, 700, 650, 650, 600, 600]
+
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/fonts/archivo-latin-standard-normal.woff2"
+weight = "100 900"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215"
+
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/fonts/archivo-latin-ext-standard-normal.woff2"
+weight = "100 900"
+unicodeRange = "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB"
+
+[theme.dark]
+primaryColor = "#E0AE45"
+backgroundColor = "#0D1411"
+secondaryBackgroundColor = "#17211C"
+textColor = "#EAF0EC"
+borderColor = "#2B3832"
+linkColor = "#E0AE45"
+
+[theme.light]
+primaryColor = "#8F6200"
+backgroundColor = "#F3F6F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14201A"
+borderColor = "#D3DCD6"
+linkColor = "#7A5300"

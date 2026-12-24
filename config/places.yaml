@@ -1,0 +1,31 @@
+# Words at the end of a venue that name a country in another way than the team name.
+# Team names, their older names and dated rules from teams.yaml are understood already.
+countries:
+  Republic of the Congo: Congo
+  Democratic Republic of the Congo: DR Congo
+  British Hong Kong: Hong Kong
+  French Cochinchina: South Vietnam
+  State of Vietnam: South Vietnam
+  Republic of Vietnam: South Vietnam
+  Saigon: South Vietnam
+  Great Britain: null            # England, Scotland or Wales: decided by the city
+  United Kingdom: null
+  UK: null
+  U.S.: United States
+  US: United States
+  U.S.A.: United States
+  Kingdom of Serbs, Croats and Slovenes: Yugoslavia
+  SFR Yugoslavia: Yugoslavia
+  PR China: China
+  People's Republic of China: China
+  Northern Cyprus: null
+  Republic of Macedonia: North Macedonia
+  East Timor: Timor-Leste
+  The Gambia: Gambia
+  Holland: Netherlands
+  Reunion: Réunion
+  Tehran: Iran
+us_states: [Alabama, Arizona, California, Colorado, Connecticut, Florida, Illinois, Indiana, Kansas, Maryland,
+  Massachusetts, Michigan, Minnesota, Missouri, Nevada, New Jersey, New York, North Carolina, Ohio, Oregon,
+  Pennsylvania, Tennessee, Texas, Utah, Virginia, Washington, Wisconsin, "Washington, D.C.", D.C., Louisiana,
+  Nebraska, Hawaii, Oklahoma, Kentucky, South Carolina]
