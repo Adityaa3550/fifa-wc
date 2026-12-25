@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from app import core
 from pipeline import refresh
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -151,3 +152,32 @@ def test_typed_scores_survive_leaving_the_page():
     app.switch_page("views/lab.py").run()
     app.switch_page("views/simulator.py").run()
     assert app.session_state["locks"]["2026"]["groups"] == {("Mexico", "South Africa"): (4, 1)}
+
+
+@ready
+def test_prepared_results_are_used_only_for_the_files_they_were_made_from(tmp_path, monkeypatch):
+    import joblib
+    monkeypatch.setattr(core, "READY", tmp_path)
+    joblib.dump({"for": core.fingerprint(), "value": "saved"}, tmp_path / "x.joblib")
+    assert core.prepared("x", lambda: "new") == "saved"
+    joblib.dump({"for": "other files", "value": "saved"}, tmp_path / "x.joblib")
+    assert core.prepared("x", lambda: "new") == "new"
+
+
+@ready
+def test_prepared_forecasts_match_fresh_ones(tmp_path):
+    import joblib
+    for make in (core.make_live, core.make_frozen):
+        joblib.dump(make(), tmp_path / "x.joblib")
+    _, strength = joblib.load(tmp_path / "x.joblib")
+    for m in core.frozen()["group_matches"]:
+        assert strength.result(m["home"], m["away"], m["country"]) == pytest.approx(m["chances"], abs=1e-4)
+
+
+@ready
+def test_a_public_copy_has_no_refresh_button(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setattr(core, "PUBLIC", True)
+    app = AppTest.from_file(str(ROOT / "app/main.py"), default_timeout=120).run()
+    app.switch_page("views/data.py").run()
+    assert not app.exception and not [b for b in app.button if "Fetch" in b.label]

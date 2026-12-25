@@ -68,8 +68,11 @@ def panel() -> None:
             st.code("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-40:]), language=None)
 
 
-st.write("This runs in the background, and you can keep using the app. It asks Wikipedia for at most one page a second, so it takes a while. Pages saved in the last 12 hours are not downloaded again. New files replace the old ones only if every check passes.")
-panel()
+if core.PUBLIC:
+    st.write(f"This online copy has results up to {m.date.max()}. New results are added when its owner updates it.")
+else:
+    st.write("This runs in the background, and you can keep using the app. It asks Wikipedia for at most one page a second, so it takes a while. Pages saved in the last 12 hours are not downloaded again. New files replace the old ones only if every check passes.")
+    panel()
 with st.expander("How good is the data?"):
     st.markdown((core.ROOT / "reports/data_quality.md").read_text(encoding="utf-8"))
 st.caption("Text from Wikipedia is available under CC BY-SA 4.0. Flags: flag-icons (MIT). Font: Archivo (OFL). 3D: three.js (MIT).")

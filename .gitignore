@@ -9,3 +9,4 @@ data/raw/
 data/refresh/
 data/interim/*
 !data/interim/page_index.json
+data/ready/

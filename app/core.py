@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
+import os
 import sqlite3
 from pathlib import Path
 
@@ -18,6 +20,8 @@ from simulation.strength import Strength, describe_pairs, overtime_settings, sco
 
 ROOT = Path(__file__).resolve().parent.parent
 DB, FEATURES, SAVED = ROOT / "data/football.db", ROOT / "data/features.csv", ROOT / "models/saved"
+READY = ROOT / "data/ready"
+PUBLIC = bool(os.environ.get("RENDER"))     # set by Render: a shared copy, so visitors cannot start a scrape
 KINDS = {"World Cup": "world_cup", "Continental championship": "continental", "World Cup qualifier": "world_cup_qualifier",
          "Nations League": "nations_league", "Friendly": "friendly"}
 CLASS_NAMES = {"world_cup": "World Cup", "continental": "Continental championship", "intercontinental": "Intercontinental cup",
@@ -28,6 +32,26 @@ CLASS_NAMES = {"world_cup": "World Cup", "continental": "Continental championshi
 def stamp() -> tuple:
     """Changes when a refresh puts new files in place, which empties the caches."""
     return tuple(int(p.stat().st_mtime) for p in (DB, FEATURES, SAVED / "live.joblib"))
+
+
+def fingerprint() -> str:
+    """Names the data and models by content, so results prepared for other files are never used."""
+    h = hashlib.sha256()
+    for p in (DB, FEATURES, SAVED / "live.joblib", SAVED / "frozen.joblib"):
+        h.update(str(p.stat().st_size).encode())
+        if p.suffix == ".joblib":
+            h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def prepared(name: str, make):
+    """A slow result saved by `python -m app.prepare`, or worked out now when there is none for these files."""
+    path = READY / f"{name}.joblib"
+    if path.exists():
+        saved = joblib.load(path)
+        if saved["for"] == fingerprint():
+            return saved["value"]
+    return make()
 
 
 def sql(query: str, args=()) -> pd.DataFrame:
@@ -59,6 +83,10 @@ results = lambda: saved_json("models/saved/results.json")
 
 @st.cache_resource(show_spinner="Loading the model and every team's form")
 def _live(key: tuple):
+    return prepared("live", make_live)
+
+
+def make_live():
     bundle = joblib.load(SAVED / "live.joblib")
     return bundle, tracker_until(DB, "9999"), overtime_settings(ROOT, bundle, "9999")
 
@@ -68,12 +96,20 @@ live = lambda: _live(stamp())
 
 @st.cache_resource(show_spinner="Loading the 10 June 2026 forecast")
 def frozen_strength():
+    return prepared("frozen", make_frozen)
+
+
+def make_frozen():
     from simulation.freeze import prepare
     return prepare(ROOT)[1:3]
 
 
 @st.cache_data
 def _matches(key: tuple) -> pd.DataFrame:
+    return prepared("matches", make_matches)
+
+
+def make_matches() -> pd.DataFrame:
     df = sql("""SELECT match_id, date, h.name AS home, a.name AS away, home_score, away_score, home_pens, away_pens, extra_time,
         competition, competition_class, stage, venue, host_side, pages, score_status, usable,
         (SELECT source_url FROM match_sources s WHERE s.match_id = m.match_id LIMIT 1) AS source_url
@@ -103,6 +139,10 @@ ratings = lambda: _ratings(stamp())
 
 @st.cache_data
 def _elo_history(key: tuple) -> pd.DataFrame:
+    return prepared("elo_history", make_elo_history)
+
+
+def make_elo_history() -> pd.DataFrame:
     df = pd.read_csv(FEATURES, usecols=["date", "home", "away", "home_elo", "away_elo"])
     sides = [df.rename(columns={f"{s}_elo": "elo", s: "team"})[["date", "team", "elo"]] for s in ("home", "away")]
     out = pd.concat(sides).sort_values("date")
@@ -160,6 +200,10 @@ def contributions(model, df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data(show_spinner="Working out what the model relies on")
 def _importance(key: tuple) -> pd.Series:
+    return prepared("importance", make_importance)
+
+
+def make_importance() -> pd.Series:
     bundle = joblib.load(SAVED / "frozen.joblib")
     df = load(FEATURES)
     df = df[(df["date"] >= "2020-01-01") & (df["date"] <= bundle["trained_to"])]

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import functools
 import itertools
 import sqlite3
 from datetime import date as Date
@@ -66,10 +67,10 @@ class Tracker:
         self.config = config or load_config()
         self.elo = Elo(self.config, self.teams)
         self.squads = squads or {}
-        self.recent = collections.defaultdict(lambda: collections.deque(maxlen=10))
+        self.recent = collections.defaultdict(functools.partial(collections.deque, maxlen=10))
         self.days = collections.defaultdict(list)
         self.played = collections.Counter()
-        self.between = collections.defaultdict(lambda: collections.deque(maxlen=200))
+        self.between = collections.defaultdict(functools.partial(collections.deque, maxlen=200))
         self.today = ""
 
     def _side(self, team: str, m: dict) -> dict:
